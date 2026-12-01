@@ -9,8 +9,6 @@ listing:
     - "**/index.qmd"
   sort: "date desc"
   template: ../assets/news-list.ejs
-page-layout: article
-toc: false
 ---
 
 ::: {#news-listing}

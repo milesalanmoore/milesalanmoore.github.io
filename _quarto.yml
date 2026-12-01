@@ -9,8 +9,6 @@ website:
   favicon: "assets/miles/favicon2.svg"
   navbar:
     right:
-      - href: index.qmd
-        text: Home
       - href: about.qmd
         text: About
       - href: research/index.qmd
@@ -21,46 +19,34 @@ website:
         text: Film
       - href: assets/CV.pdf
         text: CV
-        target: _blank
   page-footer:
-    left: >-
-     &#169; 2025 Miles Alan Moore &#8729; Made with [Quarto](https://quarto.org)
+    left: "© 2026 Miles A. Moore"
     center: |
-      <a href="https://bsky.app/profile/milesalanmoore.bsky.social" title="Bluesky" target="_blank" rel="noopener">{{< fa brands bluesky >}}</a>
-      <a href="https://linkedin.com/in/milesalanmoore" title="LinkedIn" target="_blank" rel="noopener">{{< fa brands linkedin >}}</a>
-      <a href="https://github.com/milesalanmoore" title="GitHub" target="_blank" rel="noopener">{{< fa brands github >}}</a>
-      <a href="https://orcid.org/0009-0003-0173-7602" title="ORCID" target="_blank" rel="noopener">{{< ai orcid >}}</a>
-      <a href="https://scholar.google.com/citations?user=SaaaeRYAAAAJ&hl=en" title="Google Scholar" target="_blank" rel="noopener">{{< fa brands google-scholar >}}</a>
-
-      <div class="pgp-footer">
-      <a href="/assets/miles-pgp-public-key.asc">{{< fa key >}} PGP public key</a> &nbsp;&nbsp;{{< fa fingerprint >}} Fingerprint:
-      <div class="pgp-fingerprint"><span>BE80 BED9 34C2 3E0F 83F6</span> <span>5E47 7B1E 6A16 8E98 55F9</span></div>
-      </div>
-
+      <a href="mailto:miles@milesalanmoore.com" title="Email">{{< fa envelope >}}</a>
+      <a href="https://bsky.app/profile/milesalanmoore.bsky.social" title="Bluesky">{{< fa brands bluesky >}}</a>
+      <a href="https://linkedin.com/in/milesalanmoore" title="LinkedIn">{{< fa brands linkedin >}}</a>
+      <a href="https://github.com/milesalanmoore" title="GitHub">{{< fa brands github >}}</a>
+      <a href="https://orcid.org/0009-0003-0173-7602" title="ORCID">{{< ai orcid >}}</a>
+      <a href="https://scholar.google.com/citations?user=SaaaeRYAAAAJ&hl=en" title="Google Scholar">{{< fa brands google-scholar >}}</a>
     right:
       - text: "AI"
-        aria-label: "AI"
-        href: "ai/index.qmd"
+        href: ai/index.qmd
       - text: "License"
-        aria-label: "License Details"
         href: license.qmd
 
 format:
   html:
-    respect-user-color-scheme: false
+    respect-user-color-scheme: true
     theme:
       light:
         - cosmo
         - assets/theme.scss
-        - assets/miles/colors-light.scss
       dark:
         - cosmo
         - assets/theme.scss
-        - assets/miles/colors-dark.scss
-    fontawesome: true
-    css: styles.css
-    toc: true
-    include-after-body: _includes/email-button.html
+        - assets/dark.scss
+    toc: false
+    page-layout: article
 
 execute:
   freeze: auto

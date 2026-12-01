@@ -1,0 +1,11 @@
+/*-- scss:defaults --*/
+
+// Dark-mode colors. These replace the light palette in assets/theme.scss;
+// everything else is shared.
+
+$bg:      #1c1c1b;   // warm near-black
+$ink:     #e6e3dd;   // text
+$muted:   #9b9892;   // dates, captions, footer
+$line:    #33322f;   // hairlines
+$accent:  #9cc0a6;   // links (pale green)
+$code:    #262624;   // code background

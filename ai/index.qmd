@@ -1,6 +1,6 @@
 ---
 title: "Artificial Intelligence Use"
-page-layout: full
+toc: true
 toc-location: right
 ---
 
