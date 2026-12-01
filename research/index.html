@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -40,18 +40,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="../assets/miles/favicon2.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-39c5bf676fe5f74c3e2352cc4d0198db.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-7e725af8e1b2581408ee27b5818d3660.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-39c5bf676fe5f74c3e2352cc4d0198db.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e66ad8a81e23e95a43dd11ece72fcf73.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-c1487c728529fc5bc3cc42938fc54fc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e66ad8a81e23e95a43dd11ece72fcf73.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-752203ecb5d2385460e46a66b0eaec32.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-93d711f00528e065d4d06b422263fb37.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-752203ecb5d2385460e46a66b0eaec32.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/academicons-1.9.4/all.css" rel="stylesheet">
@@ -114,10 +115,9 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -140,6 +140,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -169,13 +170,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -260,7 +267,8 @@ window.Quarto = {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -269,10 +277,20 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -283,23 +301,18 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Miles A. Moore</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../about.html"> 
 <span class="menu-text">About</span></a>
@@ -317,14 +330,15 @@ window.Quarto = {
 <span class="menu-text">Film</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../assets/CV.pdf" target="_blank"> 
+    <a class="nav-link" href="../assets/CV.pdf"> 
 <span class="menu-text">CV</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -332,19 +346,9 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#publications" id="toc-publications" class="nav-link active" data-scroll-target="#publications">Publications</a></li>
-  <li><a href="#presentations" id="toc-presentations" class="nav-link" data-scroll-target="#presentations">Presentations</a></li>
-  <li><a href="#datasets" id="toc-datasets" class="nav-link" data-scroll-target="#datasets">Datasets</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -371,9 +375,6 @@ window.Quarto = {
 </header>
 
 
-<div class="research-banner">
-<p><span class="banner-caption">Central Alps, on film</span></p>
-</div>
 <div class="lede">
 <p>My research spans ecology, evolution, and ecophysiology. I study the role that time and uncertainty play in shaping plant responses to the environment. In particular, I focus on <em>phenology</em>, the timing of annually recurring life-history events like growth, maturation, reproduction, and dispersal.</p>
 </div>
@@ -381,128 +382,59 @@ window.Quarto = {
 <p>Phenology is an inherently individual and physiological process that can directly impact fitness, demography, and population persistence. At higher levels of organization, variation in phenological plasticity among species generates novel temporal community assemblies under variable environmental conditions. Taken together, these processes may scale to impact land surface and ecosystem phenology with critical implications for water, energy, agriculture, and ecosystem health.</p>
 <section id="publications" class="level2">
 <h2 class="anchored" data-anchor-id="publications">Publications</h2>
-<div class="pub-card">
-<div class="pub-year">
-<p>2026</p>
+<div class="pub">
+<p><span class="when">2026</span><span class="pub-title">Divergent regional trends in alpine tundra productivity linked to changes in snow-free season length and summer warming</span><br>
+<strong>Moore, M.A.</strong>, Emery, N. C., and Elmendorf, S. C. <em>Environmental Research: Ecology</em>.<br>
+<span class="pub-links"><a href="https://doi.org/10.22541/essoar.176005847.72387941/v1">Preprint</a> · <a href="https://doi.org/10.1088/2752-664X/ae6d04">DOI</a> · <a href="https://iopscience.iop.org/article/10.1088/2752-664X/ae6d04/pdf">Full-text</a></span></p>
 </div>
-<div class="pub-body">
-<div class="pub-title">
-<p>Divergent regional trends in alpine tundra productivity linked to changes in snow-free season length and summer warming</p>
+<div class="pub">
+<p><span class="when">2026</span><span class="pub-title">Genetic-environment decomposition reveals geographical disparities in sunflower yield improvement across the Great Plains</span><br>
+Elmendorf, S.C., Hulke, B.S., Clark, E.I., <strong>Moore, M.A.</strong>, Kane, N.C. <em>Field Crops Research</em>.<br>
+<span class="pub-links"><a href="articles/sunflower-yield">Details</a> · <a href="https://doi.org/10.1016/j.fcr.2026.110623">DOI</a> · <a href="https://authors.elsevier.com/c/1nulD1M2tVgkWq">Full-text</a></span></p>
 </div>
-<div class="pub-authors">
-<p><strong>Moore, M.A.</strong>, Emery, N. C., and Elmendorf, S. C. <em>Environmental Research: Ecology</em>.</p>
+<div class="pub">
+<p><span class="when">2025</span><span class="pub-title">Climate drives variation in optimal phenology: 46 years of multi-environment trials in sunflower</span><br>
+Clark, E.I., <strong>Moore, M.A.</strong>, Khoury, C.K., Hulke, B.S., Kane, N.C. and Elmendorf, S.C. <em>New Phytologist</em>.<br>
+<span class="pub-links"><a href="articles/sunflower-optimal">Details</a> · <a href="https://doi.org/10.1111/nph.70790">DOI</a> · <a href="https://onlinelibrary.wiley.com/share/author/4EAASTMRPFVR9PUSPKAE?target=10.1111/nph.70790">Full-text</a></span></p>
 </div>
-<div class="pub-links">
-<p><a href="https://doi.org/10.22541/essoar.176005847.72387941/v1" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-pencil" aria-label="pencil"></i> Preprint</a> <a href="https://doi.org/10.1088/2752-664X/ae6d04" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-link" aria-label="link"></i> DOI</a> <a href="https://iopscience.iop.org/article/10.1088/2752-664X/ae6d04/pdf" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-file-pdf" aria-label="file-pdf"></i> Full-text</a></p>
+<div class="pub">
+<p><span class="when">Accepted</span><span class="pub-title">In-situ soil moisture and active layer thickness in Alaska and Northwestern Canada, 2005-2024</span><br>
+<strong>Moore, M.A.<span class="math inline">\(^{†}\)</span></strong>, Hoy, E. E.<span class="math inline">\(^{†}\)</span>, Clayton, L. K., Schaefer, K., Bourgeau-Chavez, L. L., et al (<span class="small"><span class="math inline">\(^{†}\)</span>Joint first authors</span>). <em>Scientific Data</em>.</p>
 </div>
+<div class="pub">
+<p><span class="when">In Review</span><span class="pub-title">Forty-six years of sunflower multi-environment trials in the Great Plains</span><br>
+Elmendorf, S.C., Hulke, B.S., …, Clark, E.I., <strong>Moore, M.A.</strong>, …, Kane, N.C.</p>
 </div>
+<div class="pub">
+<p><span class="when">In Review</span><span class="pub-title">Scale- and stage-dependent effects of temperature, light, and urbanization on barn swallow (<em>Hirundo rustica</em>) breeding performance and nestling development</span><br>
+Garcia, S.R., Laubach, Z.M., Keller, K.P., <strong>Moore, M.A.</strong>, Meredith Joy, I.J., Safran, R.J.</p>
 </div>
-<div class="pub-card">
-<div class="pub-year">
-<p>2026</p>
-</div>
-<div class="pub-body">
-<div class="pub-title">
-<p>Genetic-environment decomposition reveals geographical disparities in sunflower yield improvement across the Great Plains</p>
-</div>
-<div class="pub-authors">
-<p>Elmendorf, S.C., Hulke, B.S., Clark, E.I., <strong>Moore, M.A.</strong>, Kane, N.C. <em>Field Crops Research</em>.</p>
-</div>
-<div class="pub-links">
-<p><a href="articles/sunflower-yield" class="btn btn-outline-info btn-sm"><i class="fa-solid fa-circle-info" aria-label="circle-info"></i> Details</a> <a href="https://doi.org/10.1016/j.fcr.2026.110623" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-link" aria-label="link"></i> DOI</a> <a href="https://authors.elsevier.com/c/1nulD1M2tVgkWq" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-file-pdf" aria-label="file-pdf"></i> Full-text</a></p>
-</div>
-</div>
-</div>
-<div class="pub-card">
-<div class="pub-year">
-<p>2025</p>
-</div>
-<div class="pub-body">
-<div class="pub-title">
-<p>Climate drives variation in optimal phenology: 46 years of multi-environment trials in sunflower</p>
-</div>
-<div class="pub-authors">
-<p>Clark, E.I., <strong>Moore, M.A.</strong>, Khoury, C.K., Hulke, B.S., Kane, N.C. and Elmendorf, S.C. <em>New Phytologist</em>.</p>
-</div>
-<div class="pub-links">
-<p><a href="articles/sunflower-optimal" class="btn btn-outline-info btn-sm"><i class="fa-solid fa-circle-info" aria-label="circle-info"></i> Details</a> <a href="https://doi.org/10.1111/nph.70790" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-link" aria-label="link"></i> DOI</a> <a href="https://onlinelibrary.wiley.com/share/author/4EAASTMRPFVR9PUSPKAE?target=10.1111/nph.70790" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-file-pdf" aria-label="file-pdf"></i> Full-text</a></p>
-</div>
-</div>
-</div>
-<div class="pub-card">
-<div class="pub-year">
-<p>Accepted</p>
-</div>
-<div class="pub-body">
-<div class="pub-title">
-<p>In-situ soil moisture and active layer thickness in Alaska and Northwestern Canada, 2005-2024</p>
-</div>
-<div class="pub-authors">
-<p><strong>Moore, M.A.<span class="math inline">\(^{†}\)</span></strong>, Hoy, E. E.<span class="math inline">\(^{†}\)</span>, Clayton, L. K., Schaefer, K., Bourgeau-Chavez, L. L., et al (<span class="small"><span class="math inline">\(^{†}\)</span>Joint first authors</span>). <em>Scientific Data</em>.</p>
-</div>
-</div>
-</div>
-<div class="pub-card">
-<div class="pub-year">
-<p>In Review</p>
-</div>
-<div class="pub-body">
-<div class="pub-title">
-<p>Forty-six years of sunflower multi-environment trials in the Great Plains</p>
-</div>
-<div class="pub-authors">
-<p>Elmendorf, S.C., Hulke, B.S., …, Clark, E.I., <strong>Moore, M.A.</strong>, …, Kane, N.C</p>
-</div>
-</div>
-</div>
-<div class="pub-card">
-<div class="pub-year">
-<p>In Review</p>
-</div>
-<div class="pub-body">
-<div class="pub-title">
-<p>Scale- and stage-dependent effects of temperature, light, and urbanization on barn swallow (<em>Hirundo rustica</em>) breeding performance and nestling development</p>
-</div>
-<div class="pub-authors">
-<p>Garcia, S.R., Laubach, Z.M., Keller, K.P., <strong>Moore, M.A.</strong>, Meredith Joy, I.J., Safran, R.J</p>
-</div>
-</div>
-</div>
-<div class="pub-card">
-<div class="pub-year">
-<p>In Review</p>
-</div>
-<div class="pub-body">
-<div class="pub-title">
-<p>Genetic control of phenology and phenological plasticity are decoupled in cultivated sunflower</p>
-</div>
-<div class="pub-authors">
-<p>Innes P., McNellie, J.P., Clark, E.I., <strong>Moore, M.A.</strong>, Keepers, K.G., Elmendorf, S.C., Hulke, B.S., &amp; Kane, N.C</p>
-</div>
-</div>
+<div class="pub">
+<p><span class="when">In Review</span><span class="pub-title">Genetic control of phenology and phenological plasticity are decoupled in cultivated sunflower</span><br>
+Innes P., McNellie, J.P., Clark, E.I., <strong>Moore, M.A.</strong>, Keepers, K.G., Elmendorf, S.C., Hulke, B.S., &amp; Kane, N.C.</p>
 </div>
 </section>
 <section id="presentations" class="level2">
 <h2 class="anchored" data-anchor-id="presentations">Presentations</h2>
-<div class="ref-list">
+<div class="refs">
 <ul>
 <li><p><strong>Moore, M.A.</strong>, Hulke, B.S., Kane, N.C., &amp; Elmendorf, S.C. (2026). High-performance computing enabled generative models of flowering time in cultivated sunflower. <em>Department of Energy Compuational Science Graduate Fellowship: Annual Program Review</em>. Washington, D.C.</p></li>
-<li><p><strong>Moore, M.A.</strong>, Hoy, E. E., Griffith, P. C., Schaefer, K. M., &amp; Bourgeau-Chavez, L. L. (2023). From Field to Air: Integrating Field Data in Support of the ABoVE Airborne Campaign. 2023, B31B-08. <em>American Geophysical Union</em> Fall Meeting. San Francisco, CA. https://ui.adsabs.harvard.edu/abs/2023AGUFM.B31B..08M</p></li>
+<li><p><strong>Moore, M.A.</strong>, Hoy, E. E., Griffith, P. C., Schaefer, K. M., &amp; Bourgeau-Chavez, L. L. (2023). From Field to Air: Integrating Field Data in Support of the ABoVE Airborne Campaign. 2023, B31B-08. <em>American Geophysical Union</em> Fall Meeting. San Francisco, CA. <a href="https://ui.adsabs.harvard.edu/abs/2023AGUFM.B31B..08M">ADS</a></p></li>
 </ul>
 </div>
 </section>
 <section id="datasets" class="level2">
 <h2 class="anchored" data-anchor-id="datasets">Datasets</h2>
-<div class="ref-list">
+<div class="refs">
 <ul>
-<li><p><strong>Moore, M.A.</strong>, K. Schaefer, L.K. Clayton, E.E. Hoy, M. Auclair, K. Bakian-Dogaheh, M.J. Battaglia, K. Bennett, W.R. Bolton, L.L. Bourgeau-Chavez, … Y. Zhao, and S. Zwieback. (2025). ABoVE: Soil Moisture and Active Layer Thickness in Alaska, USA and Canada, 2005-2022. ORNL DAAC, Oak Ridge, Tennessee, USA. https://doi.org/10.3334/ORNLDAAC/2369</p></li>
-<li><p>White, C. T., Morse, J. F., Brandes, H., Chowanski, K., Kittel, T., Losleben, M., &amp; <strong>Moore, M. A.</strong> (2025). Homogenized, gap-filled, daily air temperature data for Saddle, 1986—Ongoing. Environmental Data Initiative. https://doi.org/10.6073/pasta/49a2171ec028c4ddef298752bc9ebe8d</p></li>
-<li><p>White, C. T., Morse, J. F., Brandes, H., Chowanski, K., Kittel, T., Williams, M., Losleben, M., &amp; <strong>Moore, M. A.</strong> (2025). Infilled daily precipitation data for Saddle, 1981—Ongoing. Environmental Data Initiative. https://doi.org/10.6073/pasta/8caa444276521b797e4a16485dc0e137</p></li>
-<li><p>Kittel, T., White, C., Hartman, M., Chowanski, K., Ackerman, T., Williams, M., Losleben, M., &amp; <strong>Moore, M. A.</strong> (202a). Infilled daily air temperature data for C1 chart recorder, 1952—Ongoing. Environmental Data Initiative. https://doi.org/10.6073/pasta/0b4f8747ea72258e46681bb511c262f3</p></li>
-<li><p>Kittel, T., White, C., Hartman, M., Chowanski, K., Ackerman, T., Williams, M., Losleben, M., &amp; <strong>Moore, M. A.</strong> (2025). Infilled daily air temperature data for D1 chart recorder, 1952—Ongoing. Environmental Data Initiative. https://doi.org/10.6073/pasta/b05689181c21ac40d35b6c1c01e2f8a</p></li>
-<li><p>Kittel, T., White, C., Hartman, M., Chowanski, K., Ackerman, T., Williams, M., Losleben, M., &amp; <strong>Moore, M. A.</strong> (2025). Infilled daily precipitation data for C1 chart recorder, 1952—Ongoing. Environmental Data Initiative. https://doi.org/10.6073/pasta/5f896d7d1eb19649ee2ff9fca7166160</p></li>
-<li><p>Kittel, T., White, C., Hartman, M., Chowanski, K., Ackerman, T., Williams, M., Losleben, M., &amp; <strong>Moore, M. A.</strong> (2025). Infilled daily precipitation data for D1 chart recorder, 1952—Ongoing. Environmental Data Initiative. https://doi.org/10.6073/pasta/02b125f7d0dc87a6d40e6ca7001471ce</p></li>
-<li><p><strong>Moore, M.A.</strong>, Orellana-Soto,M.E., Hartman,N.R. and Kane,N.C. (2024). Helianthus agrestis isolate USDA PI 673199 cultivar PI 468416 chloroplast, complete genome. NCBI Nucleotide. Accession NC_086875.1. Available from: https://www.ncbi.nlm.nih.gov/nuccore/NC_086875.1</p></li>
+<li><p><strong>Moore, M.A.</strong>, K. Schaefer, L.K. Clayton, E.E. Hoy, M. Auclair, K. Bakian-Dogaheh, M.J. Battaglia, K. Bennett, W.R. Bolton, L.L. Bourgeau-Chavez, … Y. Zhao, and S. Zwieback. (2025). ABoVE: Soil Moisture and Active Layer Thickness in Alaska, USA and Canada, 2005-2022. ORNL DAAC, Oak Ridge, Tennessee, USA. <a href="https://doi.org/10.3334/ORNLDAAC/2369">DOI</a></p></li>
+<li><p>White, C. T., Morse, J. F., Brandes, H., Chowanski, K., Kittel, T., Losleben, M., &amp; <strong>Moore, M. A.</strong> (2025). Homogenized, gap-filled, daily air temperature data for Saddle, 1986—Ongoing. Environmental Data Initiative. <a href="https://doi.org/10.6073/pasta/49a2171ec028c4ddef298752bc9ebe8d">DOI</a></p></li>
+<li><p>White, C. T., Morse, J. F., Brandes, H., Chowanski, K., Kittel, T., Williams, M., Losleben, M., &amp; <strong>Moore, M. A.</strong> (2025). Infilled daily precipitation data for Saddle, 1981—Ongoing. Environmental Data Initiative. <a href="https://doi.org/10.6073/pasta/8caa444276521b797e4a16485dc0e137">DOI</a></p></li>
+<li><p>Kittel, T., White, C., Hartman, M., Chowanski, K., Ackerman, T., Williams, M., Losleben, M., &amp; <strong>Moore, M. A.</strong> (202a). Infilled daily air temperature data for C1 chart recorder, 1952—Ongoing. Environmental Data Initiative. <a href="https://doi.org/10.6073/pasta/0b4f8747ea72258e46681bb511c262f3">DOI</a></p></li>
+<li><p>Kittel, T., White, C., Hartman, M., Chowanski, K., Ackerman, T., Williams, M., Losleben, M., &amp; <strong>Moore, M. A.</strong> (2025). Infilled daily air temperature data for D1 chart recorder, 1952—Ongoing. Environmental Data Initiative. <a href="https://doi.org/10.6073/pasta/b05689181c21ac40d35b6c1c01e2f8a">DOI</a></p></li>
+<li><p>Kittel, T., White, C., Hartman, M., Chowanski, K., Ackerman, T., Williams, M., Losleben, M., &amp; <strong>Moore, M. A.</strong> (2025). Infilled daily precipitation data for C1 chart recorder, 1952—Ongoing. Environmental Data Initiative. <a href="https://doi.org/10.6073/pasta/5f896d7d1eb19649ee2ff9fca7166160">DOI</a></p></li>
+<li><p>Kittel, T., White, C., Hartman, M., Chowanski, K., Ackerman, T., Williams, M., Losleben, M., &amp; <strong>Moore, M. A.</strong> (2025). Infilled daily precipitation data for D1 chart recorder, 1952—Ongoing. Environmental Data Initiative. <a href="https://doi.org/10.6073/pasta/02b125f7d0dc87a6d40e6ca7001471ce">DOI</a></p></li>
+<li><p><strong>Moore, M.A.</strong>, Orellana-Soto,M.E., Hartman,N.R. and Kane,N.C. (2024). Helianthus agrestis isolate USDA PI 673199 cultivar PI 468416 chloroplast, complete genome. NCBI Nucleotide. Accession NC_086875.1. Available from: <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_086875.1">NCBI</a></p></li>
 </ul>
 </div>
 
@@ -510,39 +442,54 @@ window.Quarto = {
 </section>
 
 </main> <!-- /main -->
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const u = "miles";
-    const d = "milesalanmoore.com";
-
-    const link = document.createElement("a");
-    link.href = `mailto:${u}@${d}`;
-    link.title = "Email me";
-    link.className = "nav-email-link";
-    link.innerHTML = `<i class="bi bi-envelope"></i><span>Contact</span>`;
-
-    const navbarRight = document.querySelector(".navbar-nav.ms-auto, #navbarCollapse .navbar-nav");
-    if (navbarRight) {
-      const li = document.createElement("li");
-      li.className = "nav-item";
-      li.appendChild(link);
-      navbarRight.appendChild(li);
-    }
-  });
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -621,7 +568,8 @@ window.Quarto = {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -630,8 +578,69 @@ window.Quarto = {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -645,6 +654,7 @@ window.Quarto = {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -807,44 +817,54 @@ window.Quarto = {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -943,20 +963,17 @@ window.Quarto = {
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2025 Miles Alan Moore ∙ Made with <a href="https://quarto.org">Quarto</a></p>
+<p>© 2026 Miles A. Moore</p>
 </div>   
     <div class="nav-footer-center">
-<p><a href="https://bsky.app/profile/milesalanmoore.bsky.social" title="Bluesky" target="_blank" rel="noopener"><i class="fa-brands fa-bluesky" aria-label="bluesky"></i></a> <a href="https://linkedin.com/in/milesalanmoore" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-label="linkedin"></i></a> <a href="https://github.com/milesalanmoore" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-label="github"></i></a> <a href="https://orcid.org/0009-0003-0173-7602" title="ORCID" target="_blank" rel="noopener"><i class="ai  ai-orcid" aria-label="orcid"></i></a> <a href="https://scholar.google.com/citations?user=SaaaeRYAAAAJ&amp;hl=en" title="Google Scholar" target="_blank" rel="noopener"><i class="fa-brands fa-google-scholar" aria-label="google-scholar"></i></a></p>
-<div class="pgp-footer">
-<a href="../assets/miles-pgp-public-key.asc"><i class="fa-solid fa-key" aria-label="key"></i> PGP public key</a> &nbsp;&nbsp;<i class="fa-solid fa-fingerprint" aria-label="fingerprint"></i> Fingerprint:
-<div class="pgp-fingerprint">
-<span>BE80 BED9 34C2 3E0F 83F6</span> <span>5E47 7B1E 6A16 8E98 55F9</span>
-</div>
-</div>
+<p><a href="mailto:miles@milesalanmoore.com" title="Email"><i class="fa-solid fa-envelope" aria-label="envelope"></i></a> <a href="https://bsky.app/profile/milesalanmoore.bsky.social" title="Bluesky"><i class="fa-brands fa-bluesky" aria-label="bluesky"></i></a> <a href="https://linkedin.com/in/milesalanmoore" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-label="linkedin"></i></a> <a href="https://github.com/milesalanmoore" title="GitHub"><i class="fa-brands fa-github" aria-label="github"></i></a> <a href="https://orcid.org/0009-0003-0173-7602" title="ORCID"><i class="ai  ai-orcid" aria-label="orcid"></i></a> <a href="https://scholar.google.com/citations?user=SaaaeRYAAAAJ&amp;hl=en" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-label="google-scholar"></i></a></p>
 </div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
