@@ -9,3 +9,17 @@ $muted:   #9b9892;   // dates, captions, footer
 $line:    #33322f;   // hairlines
 $accent:  #9cc0a6;   // links (pale green)
 $code:    #262624;   // code background
+
+// Color bars, lifted a little so they read on the dark background.
+$band-1:  #6f9479;
+$band-2:  #c9a24e;
+$band-3:  #c27a60;
+$band-4:  #7593a1;
+$band-5:  #a394b3;
+
+// Navbar and footer: a darker green so the bar still stands apart from the
+// near-black page without glowing.
+$bar-bg:  #22322a;
+$bar-fg:  #ece9e2;
+$bar-dim: #a9b8ac;
+$bar-hl:  #d9b86a;

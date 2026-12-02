@@ -14,14 +14,14 @@ listing:
 ::: {}
 # Miles A. Moore
 
-I'm a PhD student and DOE Computational Science Graduate Fellow at the University of Colorado Boulder studying plant biology & phenology. I build advanced models that make the most of imperfect observations by connecting theory, observation processes, and data to drive actionable conclusions.
+I'm a PhD student and [DOE Computational Science Graduate Fellow](https://www.krellinst.org/csgf/) at the [University of Colorado Boulder](https://www.colorado.edu/ebio/) studying plant biology & phenology. I build advanced models that make the most of imperfect observations by connecting theory, observation processes, and data to drive actionable conclusions.
 
 ::: {.links}
-[Research](research/index.qmd) ·
-[CV](assets/CV.pdf) ·
-[Email](mailto:miles@milesalanmoore.com) ·
-[Scholar](https://scholar.google.com/citations?user=SaaaeRYAAAAJ&hl=en) ·
-[GitHub](https://github.com/milesalanmoore)
+[{{< fa seedling >}} Research](research/index.qmd) ·
+[{{< fa file-lines >}} CV](assets/CV.pdf) ·
+[{{< fa envelope >}} Email](mailto:miles@milesalanmoore.com) ·
+[{{< fa brands google-scholar >}} Scholar](https://scholar.google.com/citations?user=SaaaeRYAAAAJ&hl=en) ·
+[{{< fa brands github >}} GitHub](https://github.com/milesalanmoore)
 :::
 :::
 :::

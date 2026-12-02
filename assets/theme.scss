@@ -15,6 +15,24 @@ $line:    #e4e1db !default;   // hairlines
 $accent:  #3d5a47 !default;   // links (muted green)
 $code:    #f0eee9 !default;   // code background
 
+// Color bars: a thin striped band at the top and bottom of every page and a
+// short tick over each section heading. Earthy tones, chosen to sit next to
+// the green accent without shouting.
+$band-1:  #3d5a47 !default;   // forest green (same as accent)
+$band-2:  #c49a3c !default;   // ochre
+$band-3:  #b5654a !default;   // terracotta
+$band-4:  #52707e !default;   // slate blue
+$band-5:  #8a7a9b !default;   // heather
+// Navbar and footer: a solid bar of deep green with light text.
+$bar-bg:  #2f4637 !default;   // deep forest green
+$bar-fg:  #f2efe8 !default;   // brand and active links
+$bar-dim: #c3cfc4 !default;   // other links, footer text
+$bar-hl:  #e3c27a !default;   // hover / current page (pale ochre)
+
+$band:    linear-gradient(90deg,
+            $band-1 0 20%, $band-2 20% 40%, $band-3 40% 60%,
+            $band-4 60% 80%, $band-5 80% 100%);
+
 // ---- Bootstrap / Quarto variables ----------------------------------------
 $body-bg:                 $bg;
 $body-color:              $ink;
@@ -29,19 +47,21 @@ $headings-color:          $ink;
 $font-size-base:          1.0625rem;
 $line-height-base:        1.6;
 
-$navbar-bg:               $bg;
-$navbar-fg:               $ink;
-$navbar-hl:               $accent;
-$footer-bg:               $bg;
-$footer-fg:               $muted;
+$navbar-bg:               $bar-bg;
+$navbar-fg:               $bar-fg;
+$navbar-hl:               $bar-hl;
+$footer-bg:               $bar-bg;
+$footer-fg:               $bar-dim;
 
 $border-color:            $line;
+$ribbon:                  mix($accent, $bg, 9%);   // publication link ribbon
 $code-bg:                 $code;
 $code-color:              $ink;
 
 /*-- scss:rules --*/
 
 // ---- Base ------------------------------------------------------------------
+
 
 h1 { font-size: 1.9rem; }
 // Section headings sit under a hairline to separate sections.
@@ -53,6 +73,23 @@ h2 {
   border-bottom: none;      // Quarto underlines h2 by default
   padding-bottom: 0;
 }
+// A short colored tick sits on the hairline above each section heading,
+// cycling through the band colors down the page.
+h2 { position: relative; }
+h2::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 2.5rem;
+  height: 3px;
+  background: $band-1;
+}
+section:nth-of-type(5n+2) > h2::before { background: $band-2; }
+section:nth-of-type(5n+3) > h2::before { background: $band-3; }
+section:nth-of-type(5n+4) > h2::before { background: $band-4; }
+section:nth-of-type(5n+5) > h2::before { background: $band-5; }
+
 h3 { font-size: 1.1rem; }
 
 a { text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
@@ -66,18 +103,23 @@ hr { border-color: $line; opacity: 1; }
 
 // ---- Navbar & footer -------------------------------------------------------
 
-.navbar { border-bottom: 1px solid $line; box-shadow: none; }
-.navbar-brand, .navbar-title { font-weight: 600; color: $ink !important; }
-.navbar-nav .nav-link { color: $muted !important; }
+// The striped band runs along the top edge of the navbar and the footer.
+#quarto-header { border-top: 5px solid; border-image: $band 1; }
+.navbar { border-bottom: none; box-shadow: none; }
+.navbar-brand, .navbar-title { font-weight: 600; color: $bar-fg !important; }
+.navbar-nav .nav-link { color: $bar-dim !important; }
 .navbar-nav .nav-link:hover,
-.navbar-nav .nav-link.active { color: $ink !important; }
+.navbar-nav .nav-link.active { color: $bar-hl !important; }
 
+.footer { margin-top: 4rem; }
 .nav-footer {
-  border-top: 1px solid $line;
-  margin-top: 4rem;
+  border-top: 3px solid;
+  border-image: $band 1;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
   font-size: 0.85rem;
-  a { color: $muted; text-decoration: none; }
-  a:hover { color: $ink; }
+  a { color: $bar-dim; text-decoration: none; }
+  a:hover { color: $bar-hl; }
   .nav-footer-center a { margin: 0 0.3rem; }
 }
 
@@ -105,7 +147,13 @@ hr { border-color: $line; opacity: 1; }
 
 .links {
   color: $muted;
-  a { margin-right: 0.15rem; }
+  a { margin-right: 0.15rem; white-space: nowrap; }
+  // Small icon before each link label.
+  .fa-solid, .fa-brands, .fa-regular {
+    font-size: 0.85em;
+    margin-right: 0.2rem;
+    opacity: 0.85;
+  }
 }
 
 // ---- Dated lists (news, CV entries) ----------------------------------------
@@ -132,13 +180,45 @@ hr { border-color: $line; opacity: 1; }
 // ---- Publications ----------------------------------------------------------
 
 // Generated from research/publications.yml; the year sits in the margin.
+// Each entry has a larger title, the citation, keyword tags, and a tinted
+// ribbon of links along the bottom (after andrewheiss.com/talks).
 .pub {
   position: relative;
   padding-left: 4.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
   p { margin: 0; }
-  .pub-title { font-weight: 600; }
-  .pub-links { font-size: 0.9rem; }
+  .pub-title {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+  }
+  .pub-cite { display: block; font-size: 0.95rem; }
+  .pub-kws { display: block; margin-top: 0.45rem; line-height: 1.9; }
+  .pub-kw {
+    display: inline-block;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    padding: 0 0.5rem;
+    margin-right: 0.25rem;
+    border-radius: 999px;
+    color: $muted;
+    background: mix($line, $bg, 60%);
+  }
+}
+
+.pub-ribbon {
+  margin-top: 0.6rem;
+  padding: 0.35rem 0.75rem;
+  border-left: 4px solid $accent;
+  background: $ribbon;
+  font-size: 0.85rem;
+  p { display: flex; flex-wrap: wrap; column-gap: 1.25rem; row-gap: 0.15rem; }
+  a { text-decoration: none; white-space: nowrap; }
+  a:hover { text-decoration: underline; }
+  .bi { margin-right: 0.15rem; }
+  .pub-details { font-weight: 600; .bi { font-size: 0.75em; margin-left: 0.1rem; } }
 }
 
 // Citation lists (presentations, datasets): `::: {.refs}`.

@@ -1,71 +1,78 @@
 - title: "Divergent regional trends in alpine tundra productivity linked to changes in snow-free season length and summer warming"
   authors: "**Moore, M.A.**, Emery, N. C., and Elmendorf, S. C"
+  keywords: [alpine, productivity, snow, remote sensing, climate change]
   year: 2026
   journal: "Environmental Research: Ecology"
   links:
     - text: "Preprint"
       url: "https://doi.org/10.22541/essoar.176005847.72387941/v1"
-      icon: "pencil"
+      icon: "file-earmark-text"
       type: "primary"
     - text: "DOI"
-      url : "https://doi.org/10.1088/2752-664X/ae6d04"
-      icon: "link"
+      url: "https://doi.org/10.1088/2752-664X/ae6d04"
+      icon: "link-45deg"
       type: "primary"
-    - text: "Full-text"
+    - text: "PDF"
       url: "https://iopscience.iop.org/article/10.1088/2752-664X/ae6d04/pdf"
-      icon: "file-pdf"
+      icon: "file-earmark-pdf"
       type: "primary"
 
 - title: "Genetic-environment decomposition reveals geographical disparities in sunflower yield improvement across the Great Plains"
   authors: "Elmendorf, S.C., Hulke, B.S., Clark, E.I., **Moore, M.A.**, Kane, N.C"
+  keywords: [agriculture, climate change, plant breeding, sunflower, plasticity]
   year: 2026
   journal: "Field Crops Research"
   slug: "sunflower-yield"
   links:
     - text: "DOI"
       url: "https://doi.org/10.1016/j.fcr.2026.110623"
-      icon: "link"
+      icon: "link-45deg"
       type: "primary"
-    - text: "Full-text"
+    - text: "PDF"
       url: "https://authors.elsevier.com/c/1nulD1M2tVgkWq"
-      icon: "file-pdf"
+      icon: "file-earmark-pdf"
       type: "primary"
 
 - title: "Climate drives variation in optimal phenology: 46 years of multi-environment trials in sunflower"
   authors: "Clark, E.I., **Moore, M.A.**, Khoury, C.K., Hulke, B.S., Kane, N.C. and Elmendorf, S.C"
+  keywords: [phenology, agriculture, climate change, sunflower, plant breeding]
   year: 2025
   journal: "New Phytologist"
   slug: "sunflower-optimal"
   links:
     - text: "DOI"
       url: "https://doi.org/10.1111/nph.70790"
-      icon: "link"
+      icon: "link-45deg"
       type: "primary"
-    - text: "Full-text"
+    - text: "PDF"
       url: "https://onlinelibrary.wiley.com/share/author/4EAASTMRPFVR9PUSPKAE?target=10.1111/nph.70790"
-      icon: "file-pdf"
+      icon: "file-earmark-pdf"
       type: "primary"
 
 - title: "In-situ soil moisture and active layer thickness in Alaska and Northwestern Canada, 2005-2024"
   authors: "**Moore, M.A.$^{†}$**, Hoy, E. E.$^{†}$, Clayton, L. K., Schaefer, K., Bourgeau-Chavez, L. L., et al ([$^{†}$Joint first authors]{.small})"
+  keywords: [permafrost, soil moisture, arctic, data, remote sensing]
   year: "Accepted"
   journal: "Scientific Data"
   links:
 
 - title: "Forty-six years of sunflower multi-environment trials in the Great Plains"
   authors: "Elmendorf, S.C., Hulke, B.S., ..., Clark, E.I., **Moore, M.A.**, ..., Kane, N.C"
+  keywords: [agriculture, sunflower, data, plant breeding]
   year: "In Review"
   journal: ""
   links:
 
 - title: "Scale- and stage-dependent effects of temperature, light, and urbanization on barn swallow (*Hirundo rustica*) breeding performance and nestling development"
   authors: "Garcia, S.R., Laubach, Z.M., Keller, K.P., **Moore, M.A.**, Meredith Joy, I.J., Safran, R.J"
+  keywords: [birds, phenology, urbanization, development, plasticity]
   year: "In Review"
   journal: ""
   links:
 
 - title: "Genetic control of phenology and phenological plasticity are decoupled in cultivated sunflower "
   authors: "Innes P., McNellie, J.P., Clark, E.I., **Moore, M.A.**, Keepers, K.G., Elmendorf, S.C., Hulke, B.S., & Kane, N.C"
+  keywords: [phenology, plasticity, genetics, sunflower, plant breeding]
   year: "In Review"
   journal: ""
   links:

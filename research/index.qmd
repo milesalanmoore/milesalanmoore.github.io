@@ -26,24 +26,39 @@ Phenology is an inherently individual and physiological process that can directl
 # Publications are listed in publications.yml; edit that file to add one.
 pubs <- yaml::read_yaml("publications.yml")
 
+# Icons are Bootstrap Icons (bundled with Quarto): https://icons.getbootstrap.com
+icon <- function(name) paste0("[]{.bi .bi-", name, " aria-hidden=\"true\"}")
+
 for (pub in pubs) {
+  # Ribbon links: "Full details" first (when there's an article page), then
+  # PDF, DOI, and any others in the order listed in publications.yml.
+  rank <- sapply(pub$links, function(l) match(l$text, c("PDF", "DOI"), nomatch = 3))
+  pub$links <- pub$links[order(rank)]
   links <- character()
-  if (!is.null(pub$slug)) links <- c(links, paste0("[Details](articles/", pub$slug, ")"))
+  if (!is.null(pub$slug)) {
+    links <- c(links, paste0("[Full details ", icon("chevron-right"),
+                             "](articles/", pub$slug, "){.pub-details}"))
+  }
   for (link in pub$links) {
     if (!is.null(link$url) && nchar(link$url) > 0) {
-      links <- c(links, paste0("[", link$text, "](", link$url, ")"))
+      ic <- if (!is.null(link$icon)) paste0(icon(link$icon), " ") else ""
+      links <- c(links, paste0("[", ic, link$text, "](", link$url, ")"))
     }
   }
   journal <- if (nchar(pub$journal) > 0) paste0(" *", pub$journal, "*.") else ""
 
-  cat("::: {.pub}\n")
-  cat("[", pub$year, "]{.when}", sep = "")
-  cat("[", pub$title, "]{.pub-title}\\\n", sep = "")
-  cat(pub$authors, ".", journal, sep = "")
-  if (length(links) > 0) {
-    cat("\\\n[", paste(links, collapse = " · "), "]{.pub-links}", sep = "")
+  cat("::::: {.pub}\n")
+  cat("[", pub$year, "]{.when}\n\n", sep = "")
+  cat("[", pub$title, "]{.pub-title}\n\n", sep = "")
+  cat("[", pub$authors, ".", journal, "]{.pub-cite}\n\n", sep = "")
+  if (length(pub$keywords) > 0) {
+    cat("[", paste0("[", pub$keywords, "]{.pub-kw}", collapse = " "),
+        "]{.pub-kws}\n\n", sep = "")
   }
-  cat("\n:::\n\n")
+  if (length(links) > 0) {
+    cat("::: {.pub-ribbon}\n", paste(links, collapse = "\n"), "\n:::\n", sep = "")
+  }
+  cat(":::::\n\n")
 }
 ```
 
