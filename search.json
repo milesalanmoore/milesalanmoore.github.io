@@ -32,7 +32,7 @@
     "href": "research/index.html#publications",
     "title": "Research",
     "section": "Publications",
-    "text": "Publications\n\n2026Divergent regional trends in alpine tundra productivity linked to changes in snow-free season length and summer warming\nMoore, M.A., Emery, N. C., and Elmendorf, S. C. Environmental Research: Ecology.\nPreprint · DOI · Full-text\n\n\n2026Genetic-environment decomposition reveals geographical disparities in sunflower yield improvement across the Great Plains\nElmendorf, S.C., Hulke, B.S., Clark, E.I., Moore, M.A., Kane, N.C. Field Crops Research.\nDetails · DOI · Full-text\n\n\n2025Climate drives variation in optimal phenology: 46 years of multi-environment trials in sunflower\nClark, E.I., Moore, M.A., Khoury, C.K., Hulke, B.S., Kane, N.C. and Elmendorf, S.C. New Phytologist.\nDetails · DOI · Full-text\n\n\nAcceptedIn-situ soil moisture and active layer thickness in Alaska and Northwestern Canada, 2005-2024\nMoore, M.A.\\(^{†}\\), Hoy, E. E.\\(^{†}\\), Clayton, L. K., Schaefer, K., Bourgeau-Chavez, L. L., et al (\\(^{†}\\)Joint first authors). Scientific Data.\n\n\nIn ReviewForty-six years of sunflower multi-environment trials in the Great Plains\nElmendorf, S.C., Hulke, B.S., …, Clark, E.I., Moore, M.A., …, Kane, N.C.\n\n\nIn ReviewScale- and stage-dependent effects of temperature, light, and urbanization on barn swallow (Hirundo rustica) breeding performance and nestling development\nGarcia, S.R., Laubach, Z.M., Keller, K.P., Moore, M.A., Meredith Joy, I.J., Safran, R.J.\n\n\nIn ReviewGenetic control of phenology and phenological plasticity are decoupled in cultivated sunflower\nInnes P., McNellie, J.P., Clark, E.I., Moore, M.A., Keepers, K.G., Elmendorf, S.C., Hulke, B.S., & Kane, N.C."
+    "text": "Publications\n\n2026\nDivergent regional trends in alpine tundra productivity linked to changes in snow-free season length and summer warming\nMoore, M.A., Emery, N. C., and Elmendorf, S. C. Environmental Research: Ecology.\nalpine productivity snow remote sensing climate change\n\n PDF  DOI  Preprint\n\n\n\n2026\nGenetic-environment decomposition reveals geographical disparities in sunflower yield improvement across the Great Plains\nElmendorf, S.C., Hulke, B.S., Clark, E.I., Moore, M.A., Kane, N.C. Field Crops Research.\nagriculture climate change plant breeding sunflower plasticity\n\nFull details   PDF  DOI\n\n\n\n2025\nClimate drives variation in optimal phenology: 46 years of multi-environment trials in sunflower\nClark, E.I., Moore, M.A., Khoury, C.K., Hulke, B.S., Kane, N.C. and Elmendorf, S.C. New Phytologist.\nphenology agriculture climate change sunflower plant breeding\n\nFull details   PDF  DOI\n\n\n\nAccepted\nIn-situ soil moisture and active layer thickness in Alaska and Northwestern Canada, 2005-2024\nMoore, M.A.\\(^{†}\\), Hoy, E. E.\\(^{†}\\), Clayton, L. K., Schaefer, K., Bourgeau-Chavez, L. L., et al (\\(^{†}\\)Joint first authors). Scientific Data.\npermafrost soil moisture arctic data remote sensing\n\n\nIn Review\nForty-six years of sunflower multi-environment trials in the Great Plains\nElmendorf, S.C., Hulke, B.S., …, Clark, E.I., Moore, M.A., …, Kane, N.C.\nagriculture sunflower data plant breeding\n\n\nIn Review\nScale- and stage-dependent effects of temperature, light, and urbanization on barn swallow (Hirundo rustica) breeding performance and nestling development\nGarcia, S.R., Laubach, Z.M., Keller, K.P., Moore, M.A., Meredith Joy, I.J., Safran, R.J.\nbirds phenology urbanization development plasticity\n\n\nIn Review\nGenetic control of phenology and phenological plasticity are decoupled in cultivated sunflower\nInnes P., McNellie, J.P., Clark, E.I., Moore, M.A., Keepers, K.G., Elmendorf, S.C., Hulke, B.S., & Kane, N.C.\nphenology plasticity genetics sunflower plant breeding"
   },
   {
     "objectID": "research/index.html#presentations",
@@ -84,6 +84,13 @@
     "text": "I reserve all rights to any images on this website unless explicitly stated otherwise. They are not to be distributed, sold, modified, or otherwise reused without explicit permission.\nAll blog posts (coming soon!) are released under a Creative Commons Attribution-ShareAlike 4.0 International License."
   },
   {
+    "objectID": "now/index.html",
+    "href": "now/index.html",
+    "title": "Now",
+    "section": "",
+    "text": "Here’s what I’m up to now…\n\n\nPrioritizing time with my amazing wife, our health, and happiness!\nI am developing multistate semi-Markov models for organismal development. Current tools for fitting models like this rely on approximations (phase-type distributions) that often fit data for organismal development poorly. Instead, I am using analytic likelihoods in combination with data augmentation to make these complex probabilistic models tractable.\nSimulating crop phenology and quantifying the effect of epistemological uncertainty on decision making in plant breeding and farming.\nStudying the historical efficacy of “Low-tech process-based restoration” interventions in Colorado headwaters using recent advancements in causal and program evaluation methods.\nStudying for my “Comprehensive” PhD exams next semester!"
+  },
+  {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
@@ -130,7 +137,7 @@
     "href": "index.html",
     "title": "Miles A. Moore",
     "section": "",
-    "text": "I’m a PhD student and DOE Computational Science Graduate Fellow at the University of Colorado Boulder studying plant biology & phenology. I build advanced models that make the most of imperfect observations by connecting theory, observation processes, and data to drive actionable conclusions.\n\nResearch · CV · Email · Scholar · GitHub"
+    "text": "I’m a PhD student and DOE Computational Science Graduate Fellow at the University of Colorado Boulder studying plant biology & phenology. I build advanced models that make the most of imperfect observations by connecting theory, observation processes, and data to drive actionable conclusions.\n\n Research ·  CV ·  Email ·  Scholar ·  GitHub"
   },
   {
     "objectID": "index.html#news",
