@@ -1,0 +1,20 @@
+---
+title: "Now"
+---
+
+::: {.lede}
+Here's what I'm up to now...
+:::
+
+- Prioritizing time with my amazing wife, our health, and happiness!
+- I am developing multistate semi-Markov models for organismal development.
+  Current tools for fitting models like this rely on approximations (phase-type
+  distributions) that often fit data for organismal development poorly. Instead, 
+  I am using analytic likelihoods in combination with *data augmentation* to make 
+  these complex probabilistic models tractable.
+- Simulating crop phenology and quantifying the effect of epistemological
+  uncertainty on decision making in plant breeding and farming.
+- Studying the historical efficacy of "Low-tech process-based restoration"
+  interventions in Colorado headwaters using recent advancements in causal and
+  program evaluation methods.
+- Studying for my "Comprehensive" PhD exams next semester!

@@ -19,6 +19,8 @@ website:
         text: Film
       - href: assets/CV.pdf
         text: CV
+      - href: now/index.qmd
+        text: Now
   page-footer:
     left: "© 2026 Miles A. Moore"
     center: |
