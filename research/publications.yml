@@ -1,3 +1,4 @@
+
 - title: "Divergent regional trends in alpine tundra productivity linked to changes in snow-free season length and summer warming"
   authors: "**Moore, M.A.**, Emery, N. C., and Elmendorf, S. C"
   keywords: [alpine, productivity, snow, remote sensing, climate change]
@@ -14,6 +15,21 @@
       type: "primary"
     - text: "PDF"
       url: "https://iopscience.iop.org/article/10.1088/2752-664X/ae6d04/pdf"
+      icon: "file-earmark-pdf"
+      type: "primary"
+
+- title: "In-situ soil moisture and active layer thickness in Alaska and Northwestern Canada, 2005-2024"
+  authors: "**Moore, M.A.$^{†}$**, Hoy, E. E.$^{†}$, Clayton, L. K., Schaefer, K., Bourgeau-Chavez, L. L., et al ([$^{†}$Joint first authors]{.small})"
+  keywords: [permafrost, soil moisture, arctic, data, remote sensing]
+  year: 2026
+  journal: "Scientific Data"
+  links:
+    - text: "DOI"
+      url: "https://doi.org/10.1038/s41597-026-08314-9"
+      icon: "link-45deg"
+      type: "primary"
+    - text: "PDF"
+      url: "https://www.nature.com/articles/s41597-026-08314-9.pdf"
       icon: "file-earmark-pdf"
       type: "primary"
 
@@ -49,13 +65,6 @@
       icon: "file-earmark-pdf"
       type: "primary"
 
-- title: "In-situ soil moisture and active layer thickness in Alaska and Northwestern Canada, 2005-2024"
-  authors: "**Moore, M.A.$^{†}$**, Hoy, E. E.$^{†}$, Clayton, L. K., Schaefer, K., Bourgeau-Chavez, L. L., et al ([$^{†}$Joint first authors]{.small})"
-  keywords: [permafrost, soil moisture, arctic, data, remote sensing]
-  year: "Accepted"
-  journal: "Scientific Data"
-  links:
-
 - title: "Forty-six years of sunflower multi-environment trials in the Great Plains"
   authors: "Elmendorf, S.C., Hulke, B.S., ..., Clark, E.I., **Moore, M.A.**, ..., Kane, N.C"
   keywords: [agriculture, sunflower, data, plant breeding]
@@ -76,4 +85,3 @@
   year: "In Review"
   journal: ""
   links:
-
