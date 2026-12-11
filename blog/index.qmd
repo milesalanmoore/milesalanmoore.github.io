@@ -1,0 +1,15 @@
+---
+title: "Blog"
+pagetitle: "Blog · Miles A. Moore"
+description: |
+    Longer-form writing, class projects, and presentations.
+listing:
+  id: blog-listing
+  contents:
+    - "**/index.qmd"
+  sort: "date desc"
+  template: ../assets/news-list.ejs
+---
+
+::: {#blog-listing}
+:::

@@ -1,0 +1,32 @@
+---
+title: "Phenology as a Continuous-Time Markov Chain"
+subtitle: "Final project for *Process Modeling in Ecology*, CU Boulder (Fall 2026)"
+date: "2026-12-10"
+description: |
+    Scaling individual plant development to population phenology, with an
+    Erlang hidden Markov observation model for interval-censored field surveys.
+resources:
+  - slides.html
+---
+
+<div class="pub-links">
+<p><a href="slides.html" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-display" aria-label="display"></i> Open slides full screen</a></p>
+</div>
+
+This is my final project for *Process Modeling in Ecology* at CU Boulder. In the
+talk I build a continuous-time Markov chain for a single plant's development on
+a thermal-time clock, use Erlang (phase-type) sojourns to give each phase
+realistic memory, scale individuals up to a population, and pair it with a
+hidden Markov observation model fit in Stan. I then test the approach on
+simulated data, including a misspecified data-generating process.
+
+<div style="position:relative; width:100%; aspect-ratio:16/9; margin:1.5rem 0;">
+  <iframe src="slides.html" title="Phenology as a Continuous-Time Markov Chain (slides)"
+          style="position:absolute; inset:0; width:100%; height:100%; border:1px solid var(--bs-border-color); border-radius:4px;"
+          allowfullscreen loading="lazy"></iframe>
+</div>
+
+::::{style="font-size:0.8em"}
+Click into the slides and use the arrow keys to navigate. Press `F` for full
+screen or `S` for speaker notes.
+::::
